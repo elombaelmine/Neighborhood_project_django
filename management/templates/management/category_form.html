@@ -1,0 +1,20 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+    <h2>{% if form.instance.pk %}Update Category{% else %}Define New Category{% endif %}</h2>
+    <p>Specify a name for this house type (e.g., Studio, Duplex, Villa).</p>
+    <hr>
+
+    <div style="max-width: 500px; background: #fff; padding: 20px; border-radius: 8px;">
+        <form method="post">
+            {% csrf_token %}
+            
+            {{ form.as_p }}
+            
+            <div style="margin-top: 25px;">
+                <button type="submit" class="btn">Save Category</button>
+                <a href="{% url 'category_list' %}" style="margin-left: 15px; color: #666;">Cancel</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

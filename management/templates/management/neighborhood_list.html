@@ -1,0 +1,37 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+    <h2>My Neighborhoods</h2>
+    <p>Manage your properties and check area constraints here.</p>
+    <a href="{% url 'neighborhood_create' %}" class="btn">Create New Neighborhood</a>
+    <hr>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Neighborhood Name</th>
+                <th>Total Area (m²)</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for neighborhood in neighborhoods %}
+                <tr>
+                    <td><strong>{{ neighborhood.name }}</strong></td>
+                    <td>{{ neighborhood.area_m2 }}</td>
+                    <td>{{ neighborhood.description }}</td>
+                    <td>
+                        <a href="{% url 'neighborhood_detail' neighborhood.id %}">View Houses</a> | 
+                        <a href="{% url 'neighborhood_update' neighborhood.id %}">Edit</a> | 
+                        <a href="{% url 'neighborhood_delete' neighborhood.id %}" style="color:red;">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">You haven't created any neighborhoods yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+    <h2>House Categories</h2>
+    <p>Manage the types of houses available (e.g., Villa, Studio, Apartment).</p>
+    <a href="{% url 'category_create' %}" class="btn">Add New Category</a>
+    <hr>
+
+    <div style="max-width: 600px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in categories %}
+                    <tr>
+                        <td><strong>{{ category.name }}</strong></td>
+                        <td>
+                            <a href="{% url 'category_update' category.id %}">Edit</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="2">No categories defined yet. Please add one to start registering houses.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="{% url 'neighborhood_list' %}" style="color: #666;">Back to Neighborhood List</a>
+    </div>
+{% endblock %}

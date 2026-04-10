@@ -1,0 +1,33 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+    <h2>House Information</h2>
+    <p>Detailed overview of the registered house property.</p>
+    <hr>
+
+    <div style="background: #fff; border: 1px solid #ddd; padding: 25px; border-radius: 8px; max-width: 600px;">
+        <table style="border: none;">
+            <tr>
+                <td style="border: none; width: 150px;"><strong>Address:</strong></td>
+                <td style="border: none;">{{ house.address }}</td>
+            </tr>
+            <tr>
+                <td style="border: none;"><strong>Living Area:</strong></td>
+                <td style="border: none;">{{ house.area }}m²</td>
+            </tr>
+            <tr>
+                <td style="border: none;"><strong>Category:</strong></td>
+                <td style="border: none;"><span style="background: #eee; padding: 2px 8px; border-radius: 4px;">{{ house.category.name }}</span></td>
+            </tr>
+            <tr>
+                <td style="border: none;"><strong>Neighborhood:</strong></td>
+                <td style="border: none;">{{ house.neighborhood.name }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <a href="{% url 'house_update' house.id %}" class="btn">Edit House</a>
+        <a href="{% url 'neighborhood_detail' house.neighborhood.id %}" style="margin-left: 15px; color: #666;">Back to Neighborhood</a>
+    </div>
+{% endblock %}

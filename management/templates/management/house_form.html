@@ -1,0 +1,20 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+    <h2>{% if form.instance.pk %}Edit House Details{% else %}Register New House{% endif %}</h2>
+    <p>Fill in the details below. Note: Total house area cannot exceed the neighborhood's capacity.</p>
+    <hr>
+
+    <div style="max-width: 600px; background: #fff; padding: 20px; border-radius: 8px;">
+        <form method="post">
+            {% csrf_token %}
+            
+            {{ form.as_p }}
+            
+            <div style="margin-top: 25px;">
+                <button type="submit" class="btn">Save House Record</button>
+                <a href="{% url 'neighborhood_list' %}" style="margin-left: 15px; color: #666;">Cancel and Exit</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

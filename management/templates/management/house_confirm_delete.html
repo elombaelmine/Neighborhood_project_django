@@ -1,0 +1,17 @@
+{% extends 'management/base.html' %}
+
+{% block content %}
+    <h2 style="color: #dc3545;">Delete House Confirmation</h2>
+    <hr>
+    
+    <div style="background: #fff3f3; padding: 20px; border: 1px solid #dc3545; border-radius: 5px; max-width: 600px;">
+        <p>Are you sure you want to delete the house located at: <strong>{{ house.address }}</strong>?</p>
+        <p>This will remove the house from <strong>{{ house.neighborhood.name }}</strong> and free up <strong>{{ house.area }}m²</strong> of space.</p>
+        
+        <form method="post" style="margin-top: 20px;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Confirm Permanent Deletion</button>
+            <a href="{% url 'neighborhood_detail' house.neighborhood.id %}" style="margin-left: 15px; color: #666;">Cancel</a>
+        </form>
+    </div>
+{% endblock %}
