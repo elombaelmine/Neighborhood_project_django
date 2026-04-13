@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from .models import Neighborhood, House, Category
 from .forms import NeighborhoodForm, HouseForm, CategoryForm
 
-@login_required # Requirement: Login required to access views [cite: 123, 130]
+@login_required # you need to be logged in to perform the below actions
 def neighborhood_list(request):
     # Requirement: Only the logged-in manager's data is accessible [cite: 102, 130]
     neighborhoods = Neighborhood.objects.filter(manager=request.user)
@@ -16,6 +16,7 @@ def neighborhood_detail(request, pk):
     return render(request, 'management/neighborhood_detail.html', {'neighborhood': neighborhood})
 
 
+#filters the dropdown to only show the neighborhoods that belong to the logged-in manager
 @login_required
 def neighborhood_create(request):
     if request.method == "POST":
@@ -57,12 +58,14 @@ def neighborhood_delete(request, pk):
 @login_required
 def house_create(request):
     if request.method == "POST":
-        form = HouseForm(request.POST)
+        # We now pass the logged-in user to the form
+        form = HouseForm(request.POST, user=request.user)
         if form.is_valid():
             form.save()
             return redirect('neighborhood_list')
     else:
-        form = HouseForm()
+        # Pass the user here as well for the empty form
+        form = HouseForm(user=request.user)
     return render(request, 'management/house_form.html', {'form': form})
 
 @login_required
@@ -75,12 +78,14 @@ def house_detail(request, pk):
 def house_update(request, pk):
     house = get_object_or_404(House, pk=pk, neighborhood__manager=request.user)
     if request.method == "POST":
-        form = HouseForm(request.POST, instance=house)
+        # We pass BOTH the instance (the house) and the user
+        form = HouseForm(request.POST, instance=house, user=request.user)
         if form.is_valid():
             form.save()
             return redirect('neighborhood_detail', pk=house.neighborhood.pk)
     else:
-        form = HouseForm(instance=house)
+        # Pass the user here too
+        form = HouseForm(instance=house, user=request.user)
     return render(request, 'management/house_form.html', {'form': form})
 
 @login_required
